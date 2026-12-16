@@ -5,6 +5,16 @@ const translations = {
     // Landing page
     heroTitle: 'Explore Palestine Polytechnic University in 3D',
     heroText: 'Walk through real 3D scans of the campus from your browser, your phone, or a Meta Quest headset.',
+    // Accounts
+    signUp: 'Sign up',
+    authIntro: 'You need an account to explore the campus in 3D.',
+    name: 'Name',
+    email: 'Email',
+    password: 'Password',
+    passwordHint: 'At least 8 characters',
+    emailTaken: 'This email is already registered.',
+    checkFields: 'Check your name, email and password.',
+    serverError: 'Something went wrong. Is the API running?',
   },
 };
 
