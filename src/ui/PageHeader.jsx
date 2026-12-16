@@ -12,7 +12,7 @@ export function Brand() {
   );
 }
 
-// "Sign up" for guests, or the user's name
+// "Log in / Sign up" for guests, or the user's name
 export function AccountButtons() {
   const { t } = useTranslation();
   const user = useAppStore((s) => s.user);
@@ -20,6 +20,9 @@ export function AccountButtons() {
   if (!user) {
     return (
       <>
+        <Link to="/login" className="btn">
+          {t('logIn')}
+        </Link>
         <Link to="/register" className="btn btn-primary">
           {t('signUp')}
         </Link>
