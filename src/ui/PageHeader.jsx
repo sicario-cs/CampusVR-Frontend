@@ -1,4 +1,5 @@
 import { Link } from 'react-router';
+import { useAppStore } from '../store';
 import { useTranslation } from '../i18n';
 
 export function Brand() {
@@ -11,11 +12,38 @@ export function Brand() {
   );
 }
 
+// "Sign up" for guests, or the user's name
+export function AccountButtons() {
+  const { t } = useTranslation();
+  const user = useAppStore((s) => s.user);
+
+  if (!user) {
+    return (
+      <>
+        <Link to="/register" className="btn btn-primary">
+          {t('signUp')}
+        </Link>
+      </>
+    );
+  }
+
+  return (
+    <>
+      <span className="user-name" title={user.email}>
+        {user.name}
+      </span>
+    </>
+  );
+}
+
 // Navy header of the landing and login pages
 export default function PageHeader() {
   return (
     <header className="topbar">
       <Brand />
+      <div className="actions push-end">
+        <AccountButtons />
+      </div>
     </header>
   );
 }
