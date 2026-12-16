@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import { registerUser, setAuthToken } from './api';
+import { loginUser, registerUser, setAuthToken } from './api';
 
 // localStorage can be blocked (private mode); then things just aren't remembered
 function load(key) {
@@ -25,6 +25,7 @@ setAuthToken(savedUser?.token);
 export const useAppStore = create((set, get) => ({
   // Logged-in user: { name, email, role: 'user' | 'admin', token } or null (the tour needs a login)
   user: savedUser,
+  login: async (email, password) => get().startSession(await loginUser(email, password)),
   register: async (name, email, password) => get().startSession(await registerUser(name, email, password)),
   startSession: ({ token, user }) => {
     const session = { ...user, token };

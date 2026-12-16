@@ -7,7 +7,8 @@ export default function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Landing />} />
-        <Route path="/register" element={<Auth />} />
+        <Route path="/login" element={<Auth mode="login" key="login" />} />
+        <Route path="/register" element={<Auth mode="register" key="register" />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>
