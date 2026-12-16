@@ -9,6 +9,7 @@ The API is in [CampusVR-Backend](https://github.com/sicario-cs/CampusVR-Backend)
 ## Stack
 
 - React + Vite + React Router
+- axios for the API calls, zustand for the app state
 
 ## Run it locally
 
