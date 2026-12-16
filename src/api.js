@@ -1,0 +1,17 @@
+import axios from 'axios';
+
+// All calls to the backend live here. In development Vite forwards /api to the
+// backend, and in Docker nginx does the same, so a relative base URL always works.
+const api = axios.create({ baseURL: '/api' });
+
+// After logging in, the token is sent with every request
+export function setAuthToken(token) {
+  if (token) api.defaults.headers.common.Authorization = `Bearer ${token}`;
+  else delete api.defaults.headers.common.Authorization;
+}
+
+// Returns { token, user: { name, email, role } }
+export async function registerUser(name, email, password) {
+  const { data } = await api.post('/auth/register', { name, email, password });
+  return data;
+}

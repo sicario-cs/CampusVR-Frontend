@@ -1,0 +1,35 @@
+import { create } from 'zustand';
+import { registerUser, setAuthToken } from './api';
+
+// localStorage can be blocked (private mode); then things just aren't remembered
+function load(key) {
+  try {
+    return JSON.parse(localStorage.getItem(key));
+  } catch {
+    return null;
+  }
+}
+function save(key, value) {
+  try {
+    if (value == null) localStorage.removeItem(key);
+    else localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    // ignore
+  }
+}
+
+const savedUser = load('user');
+setAuthToken(savedUser?.token);
+
+// Global app state shared by the HTML UI and the 3D scene.
+export const useAppStore = create((set, get) => ({
+  // Logged-in user: { name, email, role: 'user' | 'admin', token } or null (the tour needs a login)
+  user: savedUser,
+  register: async (name, email, password) => get().startSession(await registerUser(name, email, password)),
+  startSession: ({ token, user }) => {
+    const session = { ...user, token };
+    save('user', session);
+    setAuthToken(token);
+    set({ user: session });
+  },
+}));
