@@ -19,3 +19,9 @@ Start the backend first (see its README), then:
 npm install
 npm run dev     # http://localhost:5173, forwards /api to http://localhost:4000
 ```
+
+## Docker
+
+The `Dockerfile` builds the site and serves it with nginx on port 80, and on port 443 with a self-signed certificate
+(the Meta Quest needs HTTPS for VR). nginx forwards `/api` to the `backend` container. To run the whole site, use
+`docker-compose.yml` from the backend repo.
