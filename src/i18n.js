@@ -8,6 +8,7 @@ const translations = {
     // Accounts
     logIn: 'Log in',
     signUp: 'Sign up',
+    logOut: 'Log out',
     authIntro: 'You need an account to explore the campus in 3D.',
     name: 'Name',
     email: 'Email',
