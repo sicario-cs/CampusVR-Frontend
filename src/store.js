@@ -33,4 +33,9 @@ export const useAppStore = create((set, get) => ({
     setAuthToken(token);
     set({ user: session });
   },
+  logout: () => {
+    save('user', null);
+    setAuthToken(null);
+    set({ user: null });
+  },
 }));
