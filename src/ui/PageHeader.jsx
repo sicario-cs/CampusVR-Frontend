@@ -12,10 +12,12 @@ export function Brand() {
   );
 }
 
-// "Log in / Sign up" for guests, or the user's name
+// "Log in / Sign up" for guests, or the user's name and "Log out"
+// (logging out inside the tour lands on the login page, because the tour needs a login)
 export function AccountButtons() {
   const { t } = useTranslation();
   const user = useAppStore((s) => s.user);
+  const logout = useAppStore((s) => s.logout);
 
   if (!user) {
     return (
@@ -35,6 +37,9 @@ export function AccountButtons() {
       <span className="user-name" title={user.email}>
         {user.name}
       </span>
+      <button className="btn" onClick={logout}>
+        {t('logOut')}
+      </button>
     </>
   );
 }
