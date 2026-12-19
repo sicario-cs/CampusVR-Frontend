@@ -8,6 +8,13 @@ export const FLOORS = [
     floorY: -1.25, // height of the floor surface inside the model (meters)
     spawn: { x: 1, z: -3, yaw: 0 }, // where the visitor starts (yaw 0 = looking towards -Z)
   },
+  {
+    id: 'korean-4',
+    name: { en: 'Korean Building · Floor 4', ar: 'المبنى الكوري · الطابق الرابع' },
+    modelUrl: '/models/korean-4.glb',
+    floorY: -1.3,
+    spawn: { x: -9, z: 10, yaw: 0 },
+  },
 ];
 
 export const EYE_HEIGHT = 1.6; // meters above the floor

@@ -1,10 +1,19 @@
 import { useNavigate } from 'react-router';
+import { useAppStore } from '../store';
 import { useTranslation } from '../i18n';
+import { FLOORS } from '../config';
 import PageHeader from '../ui/PageHeader';
 
 export default function Landing() {
-  const { t } = useTranslation();
+  const { t, loc } = useTranslation();
+  const floor = useAppStore((s) => s.floor);
+  const setFloor = useAppStore((s) => s.setFloor);
   const navigate = useNavigate();
+
+  const explore = (floorId) => {
+    setFloor(floorId);
+    navigate('/explore');
+  };
 
   return (
     <div className="page">
@@ -13,9 +22,23 @@ export default function Landing() {
       <section className="hero">
         <h1>{t('heroTitle')}</h1>
         <p>{t('heroText')}</p>
-        <button className="btn btn-primary btn-large" onClick={() => navigate('/explore')}>
+        <button className="btn btn-primary btn-large" onClick={() => explore(floor.id)}>
           {t('startTour')}
         </button>
+      </section>
+
+      <section className="section">
+        <h2>{t('chooseFloor')}</h2>
+        <div className="cards">
+          {FLOORS.map((f) => (
+            <div className="card" key={f.id}>
+              <h3>{loc(f.name)}</h3>
+              <button className="btn btn-primary" onClick={() => explore(f.id)}>
+                {t('explore')}
+              </button>
+            </div>
+          ))}
+        </div>
       </section>
 
       <section className="section">

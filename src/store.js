@@ -42,4 +42,8 @@ export const useAppStore = create((set, get) => ({
 
   // Current floor (see config.js). Switching floors starts a fresh visit.
   floor: FLOORS[0],
+  setFloor: (floorId) => {
+    const floor = FLOORS.find((f) => f.id === floorId);
+    if (floor) set({ floor });
+  },
 }));

@@ -2,6 +2,7 @@ const translations = {
   en: {
     appTitle: 'Campus Explorer',
     university: 'Palestine Polytechnic University',
+    floor: 'Floor',
     loading: 'Loading the building',
     walk: 'Walk',
     hintWalk: 'Drag to look around · Click the floor to move · W A S D to walk (Shift to run)',
@@ -9,6 +10,8 @@ const translations = {
     heroTitle: 'Explore Palestine Polytechnic University in 3D',
     heroText: 'Walk through real 3D scans of the campus from your browser, your phone, or a Meta Quest headset.',
     startTour: 'Start the tour',
+    chooseFloor: 'Choose a floor',
+    explore: 'Explore',
     howItWorks: 'Ways to explore',
     walkText: 'Move around as if you were there, with the mouse, the keyboard or touch.',
     // Accounts
@@ -29,12 +32,14 @@ const translations = {
   },
 };
 
-// Usage: const { t } = useTranslation();
-//   t('heroTitle')      -> "Explore Palestine Polytechnic University in 3D"
+// Usage: const { t, loc } = useTranslation();
+//   t('floor')          -> "Floor"
+//   loc(floor.name)     -> the English text of a { en, ar } object
 export function useTranslation() {
   const dict = translations.en;
 
   const t = (key) => key.split('.').reduce((obj, part) => obj?.[part], dict) ?? key;
+  const loc = (localized) => localized?.en || '';
 
-  return { t };
+  return { t, loc };
 }
