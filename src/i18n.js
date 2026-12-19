@@ -2,9 +2,15 @@ const translations = {
   en: {
     appTitle: 'Campus Explorer',
     university: 'Palestine Polytechnic University',
+    loading: 'Loading the building',
+    walk: 'Walk',
+    hintWalk: 'Drag to look around · Click the floor to move · W A S D to walk (Shift to run)',
     // Landing page
     heroTitle: 'Explore Palestine Polytechnic University in 3D',
     heroText: 'Walk through real 3D scans of the campus from your browser, your phone, or a Meta Quest headset.',
+    startTour: 'Start the tour',
+    howItWorks: 'Ways to explore',
+    walkText: 'Move around as if you were there, with the mouse, the keyboard or touch.',
     // Accounts
     logIn: 'Log in',
     signUp: 'Sign up',

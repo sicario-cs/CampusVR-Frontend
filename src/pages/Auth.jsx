@@ -4,7 +4,7 @@ import { useAppStore } from '../store';
 import { useTranslation } from '../i18n';
 import PageHeader from '../ui/PageHeader';
 
-// Log in (mode="login") or create an account (mode="register"). Once logged in, it goes back to the home page.
+// Log in (mode="login") or create an account (mode="register"). Once logged in, it goes to the tour.
 export default function Auth({ mode }) {
   const { t } = useTranslation();
   const user = useAppStore((s) => s.user);
@@ -15,7 +15,7 @@ export default function Auth({ mode }) {
   const [busy, setBusy] = useState(false);
   const isRegister = mode === 'register';
 
-  if (user) return <Navigate to="/" replace />;
+  if (user) return <Navigate to="/explore" replace />;
 
   const submit = async (e) => {
     e.preventDefault();

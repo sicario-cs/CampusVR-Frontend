@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { loginUser, registerUser, setAuthToken } from './api';
+import { FLOORS } from './config';
 
 // localStorage can be blocked (private mode); then things just aren't remembered
 function load(key) {
@@ -38,4 +39,7 @@ export const useAppStore = create((set, get) => ({
     setAuthToken(null);
     set({ user: null });
   },
+
+  // Current floor (see config.js). Switching floors starts a fresh visit.
+  floor: FLOORS[0],
 }));

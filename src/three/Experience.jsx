@@ -1,0 +1,25 @@
+import { Suspense, useEffect } from 'react';
+import { Canvas } from '@react-three/fiber';
+import { useAppStore } from '../store';
+import { resetPlayer } from './navigation';
+import FloorModel from './FloorModel';
+import WalkControls from './WalkControls';
+
+// The whole 3D scene
+export default function Experience() {
+  const floor = useAppStore((s) => s.floor);
+
+  useEffect(() => resetPlayer(floor), [floor]);
+
+  return (
+    <Canvas className="scene" camera={{ fov: 70, near: 0.05, far: 200 }} dpr={[1, 2]}>
+      {/* Light background so small holes in the scan blend with the white walls */}
+      <color attach="background" args={['#DCE6F1']} />
+      <Suspense fallback={null}>
+        {/* `key` remounts the model when the floor changes */}
+        <FloorModel key={floor.id} />
+      </Suspense>
+      <WalkControls />
+    </Canvas>
+  );
+}

@@ -39,6 +39,17 @@ a {
   color: var(--blue-bright);
 }
 
+/* The 3D screen fills the window and never scrolls */
+.app {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+.scene canvas {
+  touch-action: none; /* dragging is handled in WalkControls */
+}
+
 .btn {
   border: 1px solid var(--border);
   background: var(--white);
@@ -72,6 +83,11 @@ a.btn {
   cursor: default;
 }
 
+.btn-large {
+  padding: 10px 28px;
+  font-size: 1.1rem;
+}
+
 .muted {
   color: var(--muted);
 }
@@ -90,6 +106,12 @@ a.btn {
   background: var(--navy);
   color: var(--white);
   box-shadow: var(--shadow);
+}
+
+.app .topbar {
+  position: absolute;
+  top: 0;
+  inset-inline: 0;
 }
 
 .brand {
@@ -128,6 +150,33 @@ a.btn {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+/* ---------- White panels ---------- */
+.hint {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+/* ---------- Bottom: hint + toast ---------- */
+.bottom {
+  position: absolute;
+  bottom: var(--gap);
+  inset-inline: var(--gap);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.hint {
+  padding: 4px 14px;
+  font-size: 0.85rem;
+  color: var(--muted);
+  text-align: center;
 }
 
 /* ---------- Forms (login, add / edit place) ---------- */
@@ -214,6 +263,22 @@ a.btn {
   line-height: 1.8;
 }
 
+.section {
+  width: min(960px, 100% - 32px);
+  margin: 40px auto 0;
+}
+
+.section h2 {
+  margin: 0 0 14px;
+  font-size: 1.3rem;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
 .card {
   background: var(--white);
   border: 1px solid var(--border);
@@ -255,12 +320,52 @@ a.btn {
   width: min(380px, 100%);
 }
 
+/* ---------- Loading screen ---------- */
+.loading {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--navy);
+  color: var(--white);
+  transition: opacity 0.5s ease, visibility 0.5s;
+}
+
+.loading-done {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.loading-box {
+  width: min(320px, 80vw);
+  text-align: center;
+}
+
+.loading .muted {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.progress {
+  height: 6px;
+  margin: 12px 0 8px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  background: var(--white);
+  transition: width 0.2s ease;
+}
+
 /* ---------- Phones ---------- */
 @media (max-width: 720px) {
   .topbar {
     padding: 8px 12px;
   }
 
+  .hint,
   .user-name {
     display: none;
   }
