@@ -32,6 +32,16 @@ The `Dockerfile` builds the site and serves it with nginx on port 80, and on por
 | Floor id | Building | Model |
 | --- | --- | --- |
 | `building-c-3` | Building C, floor 3 | `public/models/building-c-3.glb` |
+| `korean-4` | Korean Building, floor 4 | `public/models/korean-4.glb` |
+
+To add another floor:
+
+1. Shrink the scan (smaller textures load much faster, especially on the Quest):
+   ```bash
+   npx @gltf-transform/cli optimize input.glb public/models/<floor-id>.glb --compress false --simplify false --instance false --texture-compress webp --texture-size 2048
+   ```
+2. Add it to `FLOORS` in [src/config.js](src/config.js) (`floorY` is the height of the floor inside the model, in meters).
+3. Add its places to the database (see `npm run seed` in the backend).
 
 ## Controls
 
