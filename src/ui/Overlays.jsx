@@ -1,4 +1,5 @@
 import { useProgress } from '@react-three/drei';
+import { useAppStore } from '../store';
 import { useTranslation } from '../i18n';
 
 // Full screen loader while the 3D model downloads
@@ -23,10 +24,11 @@ export function LoadingScreen() {
 // Controls help at the bottom of the screen
 export function BottomBar() {
   const { t } = useTranslation();
+  const mode = useAppStore((s) => s.mode);
 
   return (
     <div className="bottom">
-      <div className="hint">{t('hintWalk')}</div>
+      <div className="hint">{mode === 'walk' ? t('hintWalk') : t('hintOverview')}</div>
     </div>
   );
 }

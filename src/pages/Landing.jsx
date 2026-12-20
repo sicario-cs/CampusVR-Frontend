@@ -48,6 +48,10 @@ export default function Landing() {
             <h3>{t('walk')}</h3>
             <p>{t('walkText')}</p>
           </div>
+          <div className="card">
+            <h3>{t('overview')}</h3>
+            <p>{t('overviewText')}</p>
+          </div>
         </div>
       </section>
 

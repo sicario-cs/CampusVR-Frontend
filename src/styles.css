@@ -139,6 +139,28 @@ a.btn {
   padding: 5px 10px;
 }
 
+.segmented {
+  display: flex;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  padding: 3px;
+  margin-inline-start: auto;
+}
+
+.segmented button {
+  border: 0;
+  background: transparent;
+  padding: 4px 14px;
+  border-radius: 6px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.segmented button.active {
+  background: var(--white);
+  color: var(--navy);
+  font-weight: 600;
+}
+
 .actions {
   display: flex;
   gap: 8px;
@@ -371,6 +393,10 @@ a.btn {
 @media (max-width: 720px) {
   .topbar {
     padding: 8px 12px;
+  }
+
+  .segmented {
+    margin-inline-start: 0;
   }
 
   .hint,

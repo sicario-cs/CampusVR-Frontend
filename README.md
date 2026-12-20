@@ -49,3 +49,4 @@ To add another floor:
 | --- | --- |
 | Desktop | Drag to look · click the floor to walk there · `W A S D` to walk · arrow keys to walk/turn · `Shift` to run |
 | Phone | Drag to look · tap the floor to walk there |
+| Overview | Drag to rotate · scroll to zoom · click the floor to jump in |

@@ -4,6 +4,7 @@ import { useAppStore } from '../store';
 import { resetPlayer } from './navigation';
 import FloorModel from './FloorModel';
 import WalkControls from './WalkControls';
+import OverviewControls from './OverviewControls';
 
 // The whole 3D scene
 export default function Experience() {
@@ -19,7 +20,13 @@ export default function Experience() {
         {/* `key` remounts the model when the floor changes */}
         <FloorModel key={floor.id} />
       </Suspense>
-      <WalkControls />
+      <Controls />
     </Canvas>
   );
+}
+
+// Picks the right controls for the current mode
+function Controls() {
+  const mode = useAppStore((s) => s.mode);
+  return mode === 'walk' ? <WalkControls /> : <OverviewControls />;
 }
