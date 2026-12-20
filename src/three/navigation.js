@@ -96,3 +96,36 @@ export function canStandAt(x, z) {
   const distance = distanceToSurface(tmpOrigin, DOWN, 1.5);
   return Math.abs(tmpOrigin.y - distance - floorY) < 0.3;
 }
+
+// True when a straight walk at waist height from `from` to `to` hits nothing.
+export function isPathClear(from, to) {
+  tmpOrigin.set(from.x, player.position.y + 1, from.z);
+  tmpDir.set(to.x - from.x, 0, to.z - from.z);
+  const length = tmpDir.length();
+  if (length < 0.001) return true;
+  tmpDir.divideScalar(length);
+  return distanceToSurface(tmpOrigin, tmpDir, length) === Infinity;
+}
+
+// Walk to a spot ~1.8 m in front of a POI, choosing the side closest to the visitor
+// that has a clear view of the POI, and face it.
+export function goToPoi(poi) {
+  const poiPos = new Vector3(poi.position.x, player.position.y, poi.position.z);
+  const DISTANCE = 1.8;
+  let best = null;
+  let bestScore = Infinity;
+
+  for (let i = 0; i < 8; i++) {
+    const angle = (i / 8) * Math.PI * 2;
+    const spot = new Vector3(poiPos.x + Math.cos(angle) * DISTANCE, poiPos.y, poiPos.z + Math.sin(angle) * DISTANCE);
+    if (!canStandAt(spot.x, spot.z) || !isPathClear(poiPos, spot)) continue;
+    const score = spot.distanceTo(player.position);
+    if (score < bestScore) {
+      bestScore = score;
+      best = spot;
+    }
+  }
+
+  const destination = best ?? poiPos;
+  moveTo(destination.x, destination.z, best ? poiPos : null);
+}
