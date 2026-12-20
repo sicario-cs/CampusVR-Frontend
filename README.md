@@ -11,6 +11,7 @@ The API is in [CampusVR-Backend](https://github.com/sicario-cs/CampusVR-Backend)
 - React + Vite + React Router
 - axios for the API calls, zustand for the app state
 - Three.js through React Three Fiber and drei
+- English and Arabic texts (right to left) in `src/i18n.js`
 
 ## Run it locally
 

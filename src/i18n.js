@@ -1,3 +1,5 @@
+import { useAppStore } from './store';
+
 const translations = {
   en: {
     appTitle: 'Campus Explorer',
@@ -46,16 +48,64 @@ const translations = {
       other: 'Place',
     },
   },
+  ar: {
+    appTitle: 'مستكشف الحرم الجامعي',
+    university: 'جامعة بوليتكنك فلسطين',
+    floor: 'الطابق',
+    loading: 'جاري تحميل المبنى',
+    walk: 'تجوّل',
+    overview: 'منظر علوي',
+    places: 'الأماكن',
+    noPlaces: 'لا توجد أماكن بعد.',
+    placesError: 'تعذّر تحميل الأماكن. هل الخادم يعمل؟',
+    goThere: 'اذهب إلى هناك',
+    close: 'إغلاق',
+    hintWalk: 'اسحب للنظر حولك · انقر على الأرض للتحرك · W A S D للمشي (Shift للركض)',
+    hintOverview: 'اسحب للتدوير · مرّر للتكبير · انقر على الأرض للدخول',
+    // Landing page
+    heroTitle: 'استكشف جامعة بوليتكنك فلسطين بتقنية ثلاثية الأبعاد',
+    heroText: 'تجوّل داخل مسح ثلاثي الأبعاد حقيقي لمباني الجامعة من المتصفح أو الهاتف أو نظارة Meta Quest.',
+    startTour: 'ابدأ الجولة',
+    chooseFloor: 'اختر طابقاً',
+    explore: 'استكشف',
+    howItWorks: 'طرق الاستكشاف',
+    walkText: 'تحرّك كأنك هناك باستخدام الفأرة أو لوحة المفاتيح أو اللمس.',
+    overviewText: 'شاهد الطابق كاملاً من الأعلى وانتقل إلى أي مكان فيه.',
+    // Accounts
+    logIn: 'تسجيل الدخول',
+    signUp: 'إنشاء حساب',
+    logOut: 'تسجيل الخروج',
+    authIntro: 'تحتاج إلى حساب لاستكشاف الحرم الجامعي بتقنية ثلاثية الأبعاد.',
+    name: 'الاسم',
+    email: 'البريد الإلكتروني',
+    password: 'كلمة المرور',
+    passwordHint: '8 أحرف على الأقل',
+    noAccount: 'ليس لديك حساب؟',
+    haveAccount: 'لديك حساب بالفعل؟',
+    wrongLogin: 'البريد الإلكتروني أو كلمة المرور غير صحيحة.',
+    emailTaken: 'هذا البريد الإلكتروني مسجّل مسبقاً.',
+    checkFields: 'تحقّق من الاسم والبريد الإلكتروني وكلمة المرور.',
+    serverError: 'حدث خطأ. هل الخادم يعمل؟',
+    categories: {
+      hall: 'قاعة',
+      classroom: 'قاعة دراسية',
+      lab: 'مختبر',
+      office: 'مكتب',
+      facility: 'مرفق',
+      other: 'مكان',
+    },
+  },
 };
 
-// Usage: const { t, loc } = useTranslation();
-//   t('floor')          -> "Floor"
-//   loc(floor.name)     -> the English text of a { en, ar } object
+// Usage: const { t, loc, lang } = useTranslation();
+//   t('walk')           -> "Walk" / "تجوّل"
+//   loc(poi.name)       -> the right language from a { en, ar } object coming from the API
 export function useTranslation() {
-  const dict = translations.en;
+  const lang = useAppStore((s) => s.lang);
+  const dict = translations[lang];
 
   const t = (key) => key.split('.').reduce((obj, part) => obj?.[part], dict) ?? key;
-  const loc = (localized) => localized?.en || '';
+  const loc = (localized) => localized?.[lang] || localized?.en || '';
 
-  return { t, loc };
+  return { t, loc, lang };
 }

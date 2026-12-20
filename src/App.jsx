@@ -1,6 +1,7 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router';
 import { useAppStore } from './store';
+import { useTranslation } from './i18n';
 import Landing from './pages/Landing';
 import Auth from './pages/Auth';
 
@@ -8,7 +9,14 @@ import Auth from './pages/Auth';
 const Explorer = lazy(() => import('./pages/Explorer'));
 
 export default function App() {
+  const { lang } = useTranslation();
   const loggedIn = useAppStore((s) => s.user != null);
+
+  // Switch the page direction for Arabic
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  }, [lang]);
 
   return (
     <BrowserRouter>

@@ -24,6 +24,13 @@ setAuthToken(savedUser?.token);
 
 // Global app state shared by the HTML UI and the 3D scene.
 export const useAppStore = create((set, get) => ({
+  // UI language: 'en' | 'ar'
+  lang: load('lang') === 'ar' ? 'ar' : 'en',
+  setLang: (lang) => {
+    save('lang', lang);
+    set({ lang });
+  },
+
   // Logged-in user: { name, email, role: 'user' | 'admin', token } or null (the tour needs a login)
   user: savedUser,
   login: async (email, password) => get().startSession(await loginUser(email, password)),

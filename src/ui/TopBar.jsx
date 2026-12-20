@@ -1,7 +1,7 @@
 import { useAppStore } from '../store';
 import { useTranslation } from '../i18n';
 import { FLOORS } from '../config';
-import { AccountButtons, Brand } from './PageHeader';
+import { AccountButtons, Brand, LanguageButton } from './PageHeader';
 
 export default function TopBar() {
   const { t, loc } = useTranslation();
@@ -32,6 +32,7 @@ export default function TopBar() {
       </div>
 
       <div className="actions">
+        <LanguageButton />
         <AccountButtons />
       </div>
     </header>
