@@ -37,6 +37,26 @@ export function walkTowards(x, z) {
   moveTo(player.position.x + tmpDir.x * distance, player.position.z + tmpDir.z * distance);
 }
 
+// Jump to a spot instantly, facing the most open direction (so you don't land facing a wall).
+export function teleport(x, z) {
+  player.position.set(x, player.position.y, z);
+  player.target = null;
+  player.targetYaw = null;
+  player.pitch = 0;
+
+  let bestDistance = -1;
+  for (let i = 0; i < 16; i++) {
+    const yaw = (i / 16) * Math.PI * 2;
+    tmpOrigin.set(x, player.position.y + 1.5, z);
+    tmpDir.set(-Math.sin(yaw), 0, -Math.cos(yaw));
+    const distance = Math.min(distanceToSurface(tmpOrigin, tmpDir, 15), 15);
+    if (distance > bestDistance) {
+      bestDistance = distance;
+      player.yaw = yaw;
+    }
+  }
+}
+
 // Yaw that makes someone standing at `from` look at `to`.
 export function yawTowards(from, to) {
   return Math.atan2(-(to.x - from.x), -(to.z - from.z));
@@ -48,6 +68,9 @@ export function yawTowards(from, to) {
 let floorObject = null;
 export function setFloorObject(object) {
   floorObject = object;
+}
+export function getFloorObject() {
+  return floorObject;
 }
 
 const raycaster = new Raycaster();

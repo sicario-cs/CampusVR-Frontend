@@ -44,6 +44,10 @@ export const useAppStore = create((set, get) => ({
   floor: FLOORS[0],
   setFloor: (floorId) => {
     const floor = FLOORS.find((f) => f.id === floorId);
-    if (floor) set({ floor });
+    if (floor) set({ floor, mode: 'walk' });
   },
+
+  // Camera mode: 'walk' (first person) | 'overview' (orbit from above)
+  mode: 'walk',
+  setMode: (mode) => set({ mode }),
 }));

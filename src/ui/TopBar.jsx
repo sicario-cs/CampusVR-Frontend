@@ -7,6 +7,8 @@ export default function TopBar() {
   const { t, loc } = useTranslation();
   const floor = useAppStore((s) => s.floor);
   const setFloor = useAppStore((s) => s.setFloor);
+  const mode = useAppStore((s) => s.mode);
+  const setMode = useAppStore((s) => s.setMode);
 
   return (
     <header className="topbar">
@@ -20,7 +22,16 @@ export default function TopBar() {
         ))}
       </select>
 
-      <div className="actions push-end">
+      <div className="segmented" role="group">
+        <button className={mode === 'walk' ? 'active' : ''} onClick={() => setMode('walk')}>
+          {t('walk')}
+        </button>
+        <button className={mode === 'overview' ? 'active' : ''} onClick={() => setMode('overview')}>
+          {t('overview')}
+        </button>
+      </div>
+
+      <div className="actions">
         <AccountButtons />
       </div>
     </header>
