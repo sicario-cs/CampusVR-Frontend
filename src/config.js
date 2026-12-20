@@ -22,3 +22,4 @@ export const FLOORS = [
 export const EYE_HEIGHT = 1.6; // meters above the floor
 export const WALK_SPEED = 2; // meters per second
 export const RUN_MULTIPLIER = 2;
+export const POI_NEAR_DISTANCE = 3; // POI details open automatically within this distance

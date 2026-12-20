@@ -5,6 +5,11 @@ import { MeshBasicMaterial, Plane, Vector3 } from 'three';
 import { useAppStore } from '../store';
 import { canStandAt, setFloorObject, teleport, walkTowards } from './navigation';
 
+const isPoiObject = (object) => {
+  for (let o = object; o; o = o.parent) if (o.userData.poiId) return true;
+  return false;
+};
+
 export default function FloorModel() {
   const floor = useAppStore((s) => s.floor);
   const mode = useAppStore((s) => s.mode);
@@ -42,6 +47,7 @@ export default function FloorModel() {
 
   const handleClick = (e) => {
     if (e.delta > 5) return; // the mouse was dragged (looking around), not clicked
+    if (e.intersections?.some((hit) => isPoiObject(hit.object))) return; // a POI marker handles it
     e.stopPropagation();
 
     if (mode === 'overview') {

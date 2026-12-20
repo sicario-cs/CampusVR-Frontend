@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import { loginUser, registerUser, setAuthToken } from './api';
+import { fetchPois, loginUser, registerUser, setAuthToken } from './api';
 import { FLOORS } from './config';
 
 // localStorage can be blocked (private mode); then things just aren't remembered
@@ -37,17 +37,35 @@ export const useAppStore = create((set, get) => ({
   logout: () => {
     save('user', null);
     setAuthToken(null);
-    set({ user: null });
+    set({ user: null, pois: [], selectedPoiId: null });
   },
 
   // Current floor (see config.js). Switching floors starts a fresh visit.
   floor: FLOORS[0],
   setFloor: (floorId) => {
     const floor = FLOORS.find((f) => f.id === floorId);
-    if (floor) set({ floor, mode: 'walk' });
+    if (floor) set({ floor, mode: 'walk', pois: [], selectedPoiId: null });
   },
 
   // Camera mode: 'walk' (first person) | 'overview' (orbit from above)
   mode: 'walk',
   setMode: (mode) => set({ mode }),
+
+  // Points of interest loaded from the API
+  pois: [],
+  poisStatus: 'idle', // 'idle' | 'loading' | 'ready' | 'error'
+  loadPois: async (floorId) => {
+    set({ poisStatus: 'loading' });
+    try {
+      const pois = await fetchPois(floorId);
+      if (get().floor.id === floorId) set({ pois, poisStatus: 'ready' }); // ignore late answers for another floor
+    } catch (err) {
+      if (err.response?.status === 401) return get().logout(); // login expired: back to the login page
+      console.error(err);
+      if (get().floor.id === floorId) set({ poisStatus: 'error' });
+    }
+  },
+
+  selectedPoiId: null,
+  selectPoi: (id) => set({ selectedPoiId: id }),
 }));

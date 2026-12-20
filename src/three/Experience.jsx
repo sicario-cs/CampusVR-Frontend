@@ -3,6 +3,7 @@ import { Canvas } from '@react-three/fiber';
 import { useAppStore } from '../store';
 import { resetPlayer } from './navigation';
 import FloorModel from './FloorModel';
+import PoiMarkers from './PoiMarkers';
 import WalkControls from './WalkControls';
 import OverviewControls from './OverviewControls';
 
@@ -16,9 +17,13 @@ export default function Experience() {
     <Canvas className="scene" camera={{ fov: 70, near: 0.05, far: 200 }} dpr={[1, 2]}>
       {/* Light background so small holes in the scan blend with the white walls */}
       <color attach="background" args={['#DCE6F1']} />
+      {/* Separate boundaries so the markers don't wait for the model (and vice versa) */}
       <Suspense fallback={null}>
         {/* `key` remounts the model when the floor changes */}
         <FloorModel key={floor.id} />
+      </Suspense>
+      <Suspense fallback={null}>
+        <PoiMarkers />
       </Suspense>
       <Controls />
     </Canvas>
