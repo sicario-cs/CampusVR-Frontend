@@ -6,6 +6,11 @@ const translations = {
     loading: 'Loading the building',
     walk: 'Walk',
     overview: 'Overview',
+    places: 'Places',
+    noPlaces: 'No places yet.',
+    placesError: "Couldn't load places. Is the API running?",
+    goThere: 'Go there',
+    close: 'Close',
     hintWalk: 'Drag to look around · Click the floor to move · W A S D to walk (Shift to run)',
     hintOverview: 'Drag to rotate · Scroll to zoom · Click the floor to jump in',
     // Landing page
@@ -32,6 +37,14 @@ const translations = {
     emailTaken: 'This email is already registered.',
     checkFields: 'Check your name, email and password.',
     serverError: 'Something went wrong. Is the API running?',
+    categories: {
+      hall: 'Hall',
+      classroom: 'Classroom',
+      lab: 'Lab',
+      office: 'Office',
+      facility: 'Facility',
+      other: 'Place',
+    },
   },
 };
 
