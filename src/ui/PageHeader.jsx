@@ -12,6 +12,16 @@ export function Brand() {
   );
 }
 
+export function LanguageButton() {
+  const lang = useAppStore((s) => s.lang);
+  const setLang = useAppStore((s) => s.setLang);
+  return (
+    <button className="btn" onClick={() => setLang(lang === 'en' ? 'ar' : 'en')}>
+      {lang === 'en' ? 'العربية' : 'English'}
+    </button>
+  );
+}
+
 // "Log in / Sign up" for guests, or the user's name and "Log out"
 // (logging out inside the tour lands on the login page, because the tour needs a login)
 export function AccountButtons() {
@@ -51,6 +61,7 @@ export default function PageHeader() {
       <Brand />
       <div className="actions push-end">
         <AccountButtons />
+        <LanguageButton />
       </div>
     </header>
   );
