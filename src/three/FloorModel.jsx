@@ -1,11 +1,14 @@
 import { useEffect, useMemo } from 'react';
 import { Bvh, useGLTF } from '@react-three/drei';
-import { MeshBasicMaterial } from 'three';
+import { useThree } from '@react-three/fiber';
+import { MeshBasicMaterial, Plane, Vector3 } from 'three';
 import { useAppStore } from '../store';
-import { setFloorObject, walkTowards } from './navigation';
+import { canStandAt, setFloorObject, teleport, walkTowards } from './navigation';
 
 export default function FloorModel() {
   const floor = useAppStore((s) => s.floor);
+  const mode = useAppStore((s) => s.mode);
+  const gl = useThree((s) => s.gl);
   const { scene } = useGLTF(floor.modelUrl);
 
   // Scanned models already have the lighting baked into their textures,
@@ -26,12 +29,31 @@ export default function FloorModel() {
     return () => setFloorObject(null);
   }, [scene]);
 
+  // In overview mode we cut the ceiling off so the floor plan is visible from above
+  const ceilingCut = useMemo(() => [new Plane(new Vector3(0, -1, 0), floor.ceilingCutY)], [floor]);
+  useEffect(() => {
+    gl.localClippingEnabled = true;
+    scene.traverse((child) => {
+      if (child.isMesh) child.material.clippingPlanes = mode === 'overview' ? ceilingCut : null;
+    });
+  }, [mode, scene, gl, ceilingCut]);
+
+  const floorPlane = useMemo(() => new Plane(new Vector3(0, 1, 0), -floor.floorY), [floor]);
+
   const handleClick = (e) => {
     if (e.delta > 5) return; // the mouse was dragged (looking around), not clicked
     e.stopPropagation();
 
-    // Only react to clicks on the floor (not walls or furniture)
-    if (e.point.y < floor.floorY + 0.4) walkTowards(e.point.x, e.point.z);
+    if (mode === 'overview') {
+      // The ceiling is hidden but still "there", so use the floor plane instead of the hit point
+      const point = e.ray?.intersectPlane(floorPlane, new Vector3());
+      if (!point || !canStandAt(point.x, point.z)) return;
+      teleport(point.x, point.z);
+      useAppStore.getState().setMode('walk');
+    } else if (e.point.y < floor.floorY + 0.4) {
+      // Only react to clicks on the floor (not walls or furniture)
+      walkTowards(e.point.x, e.point.z);
+    }
   };
 
   return (
