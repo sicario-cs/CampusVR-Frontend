@@ -50,15 +50,23 @@ export default function FloorModel() {
     if (e.intersections?.some((hit) => isPoiObject(hit.object))) return; // a POI marker handles it
     e.stopPropagation();
 
+    // While an admin is adding/editing a POI, a click on the floor sets its position
+    const { draft, setDraftPosition, setMode } = useAppStore.getState();
+
     if (mode === 'overview') {
       // The ceiling is hidden but still "there", so use the floor plane instead of the hit point
       const point = e.ray?.intersectPlane(floorPlane, new Vector3());
       if (!point || !canStandAt(point.x, point.z)) return;
-      teleport(point.x, point.z);
-      useAppStore.getState().setMode('walk');
+      if (draft) {
+        setDraftPosition(point);
+      } else {
+        teleport(point.x, point.z);
+        setMode('walk');
+      }
     } else if (e.point.y < floor.floorY + 0.4) {
       // Only react to clicks on the floor (not walls or furniture)
-      walkTowards(e.point.x, e.point.z);
+      if (draft) setDraftPosition(e.point);
+      else walkTowards(e.point.x, e.point.z);
     }
   };
 
