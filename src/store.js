@@ -87,6 +87,7 @@ export const useAppStore = create((set, get) => ({
   // clicking the floor sets its position instead of walking.
   draft: null,
   startAdding: () => set({ draft: emptyPoi(), selectedPoiId: null }),
+  startEditing: (poi) => set({ draft: structuredClone(poi), selectedPoiId: null }),
   updateDraft: (changes) => set((s) => ({ draft: { ...s.draft, ...changes } })),
   setDraftPosition: (point) => {
     const position = { x: +point.x.toFixed(2), y: get().floor.floorY, z: +point.z.toFixed(2) };

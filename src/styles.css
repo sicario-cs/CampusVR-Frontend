@@ -83,6 +83,10 @@ a.btn {
   cursor: default;
 }
 
+.btn-danger {
+  color: var(--red);
+}
+
 .btn-large {
   padding: 10px 28px;
   font-size: 1.1rem;

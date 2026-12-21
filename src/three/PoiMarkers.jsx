@@ -41,9 +41,11 @@ export default function PoiMarkers() {
 
   return (
     <>
-      {pois.map((poi) => (
-        <PoiMarker key={poi._id} poi={poi} selected={poi._id === selectedPoiId} />
-      ))}
+      {pois
+        .filter((poi) => poi._id !== draft?._id) // the one being edited is shown as the draft marker
+        .map((poi) => (
+          <PoiMarker key={poi._id} poi={poi} selected={poi._id === selectedPoiId} />
+        ))}
       {draft?.position && <DraftMarker position={draft.position} />}
     </>
   );

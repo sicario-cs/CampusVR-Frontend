@@ -26,9 +26,13 @@ export async function fetchPois(floorId) {
   return data;
 }
 
-// Creates a new POI (admin only)
-export async function savePoi({ floor, name, description, category, position }) {
+// Creates the POI, or updates it when it already has an _id (admin only)
+export async function savePoi({ _id, floor, name, description, category, position }) {
   const body = { floor, name, description, category, position };
-  const { data } = await api.post('/pois', body);
+  const { data } = _id ? await api.put(`/pois/${_id}`, body) : await api.post('/pois', body);
   return data;
+}
+
+export async function deletePoi(id) {
+  await api.delete(`/pois/${id}`);
 }

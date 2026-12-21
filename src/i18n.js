@@ -46,6 +46,10 @@ const translations = {
     serverError: 'Something went wrong. Is the API running?',
     // Admin
     addPlace: 'Add place',
+    editPlace: 'Edit place',
+    edit: 'Edit',
+    delete: 'Delete',
+    deleteConfirm: 'Delete this place?',
     save: 'Save',
     cancel: 'Cancel',
     nameEn: 'Name (English)',
@@ -111,6 +115,10 @@ const translations = {
     serverError: 'حدث خطأ. هل الخادم يعمل؟',
     // Admin
     addPlace: 'إضافة مكان',
+    editPlace: 'تعديل المكان',
+    edit: 'تعديل',
+    delete: 'حذف',
+    deleteConfirm: 'هل تريد حذف هذا المكان؟',
     save: 'حفظ',
     cancel: 'إلغاء',
     nameEn: 'الاسم (بالإنجليزية)',

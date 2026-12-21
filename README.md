@@ -73,3 +73,4 @@ To try VR on a PC without a headset, install Meta's **Immersive Web Emulator** b
 1. Log in with an admin account (see the backend README). You land in the 3D tour with an extra **+ Add place** button.
 2. **+ Add place** opens a form. Click the floor where the place is (the **Overview** mode is easiest); a red marker
    shows the spot, and clicking again moves it. Fill in the name in English and Arabic, then **Save**.
+3. Select a place to **Edit** (its text or location) or **Delete** it.
