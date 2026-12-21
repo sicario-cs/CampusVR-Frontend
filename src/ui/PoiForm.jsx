@@ -5,7 +5,7 @@ import { savePoi } from '../api';
 
 const CATEGORIES = ['hall', 'classroom', 'lab', 'office', 'facility', 'other'];
 
-// Admin only: form to add a new POI. The position is set by clicking the floor (see FloorModel).
+// Admin only: form to add a new POI or edit one. The position is set by clicking the floor (see FloorModel).
 export default function PoiForm() {
   const { t } = useTranslation();
   const draft = useAppStore((s) => s.draft);
@@ -42,7 +42,7 @@ export default function PoiForm() {
 
   return (
     <form className="details form poi-form" onSubmit={submit}>
-      <h2>{t('addPlace')}</h2>
+      <h2>{draft._id ? t('editPlace') : t('addPlace')}</h2>
       <label>
         {t('nameEn')}
         <input required {...textField('name', 'en')} />
