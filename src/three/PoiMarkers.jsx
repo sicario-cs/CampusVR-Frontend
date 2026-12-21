@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { Billboard, Text, useCursor } from '@react-three/drei';
 import { useFrame } from '@react-three/fiber';
+import { useXR } from '@react-three/xr';
 import { useAppStore } from '../store';
 import { useTranslation } from '../i18n';
 import { POI_NEAR_DISTANCE } from '../config';
@@ -47,6 +48,7 @@ export default function PoiMarkers() {
 
 function PoiMarker({ poi, selected }) {
   const { loc } = useTranslation();
+  const inVR = useXR((s) => s.session != null);
   const [hovered, setHovered] = useState(false);
   useCursor(hovered); // pointer cursor on hover
   const color = selected || hovered ? SELECTED_COLOR : COLOR;
@@ -55,8 +57,8 @@ function PoiMarker({ poi, selected }) {
     e.stopPropagation();
     const { mode, setMode, selectPoi } = useAppStore.getState();
     selectPoi(poi._id);
-    // When picked from the overview, take the visitor there
-    if (mode === 'overview') {
+    // In VR, or when picked from the overview, take the visitor there
+    if (inVR || mode === 'overview') {
       setMode('walk');
       goToPoi(poi);
     }
@@ -85,6 +87,20 @@ function PoiMarker({ poi, selected }) {
         <Text position-y={0.22} fontSize={0.17} anchorY="bottom" outlineWidth={0.012} outlineColor="#10375C">
           {loc(poi.name)}
         </Text>
+        {/* There is no HTML panel inside VR, so show the description in 3D */}
+        {inVR && selected && loc(poi.description) && (
+          <Text
+            position-y={-0.22}
+            fontSize={0.09}
+            maxWidth={1.6}
+            textAlign="center"
+            anchorY="top"
+            outlineWidth={0.008}
+            outlineColor="#10375C"
+          >
+            {loc(poi.description)}
+          </Text>
+        )}
       </Billboard>
     </group>
   );

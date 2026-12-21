@@ -1,6 +1,7 @@
 import { useAppStore } from '../store';
 import { useTranslation } from '../i18n';
 import { FLOORS } from '../config';
+import { xrStore } from '../three/xrStore';
 import { AccountButtons, Brand, LanguageButton } from './PageHeader';
 
 export default function TopBar() {
@@ -9,6 +10,16 @@ export default function TopBar() {
   const setFloor = useAppStore((s) => s.setFloor);
   const mode = useAppStore((s) => s.mode);
   const setMode = useAppStore((s) => s.setMode);
+  const showToast = useAppStore((s) => s.showToast);
+
+  const enterVR = async () => {
+    const supported = await navigator.xr?.isSessionSupported('immersive-vr').catch(() => false);
+    if (!supported) {
+      showToast(t('vrUnsupported'));
+      return;
+    }
+    xrStore.enterVR();
+  };
 
   return (
     <header className="topbar">
@@ -32,6 +43,9 @@ export default function TopBar() {
       </div>
 
       <div className="actions">
+        <button className="btn btn-primary" onClick={enterVR}>
+          {t('enterVR')}
+        </button>
         <LanguageButton />
         <AccountButtons />
       </div>

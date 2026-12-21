@@ -11,6 +11,7 @@ The API is in [CampusVR-Backend](https://github.com/sicario-cs/CampusVR-Backend)
 - React + Vite + React Router
 - axios for the API calls, zustand for the app state
 - Three.js through React Three Fiber and drei
+- `@react-three/xr` for WebXR (Meta Quest)
 - English and Arabic texts (right to left) in `src/i18n.js`
 
 ## Run it locally
@@ -51,5 +52,18 @@ To add another floor:
 | Desktop | Drag to look · click the floor to walk there · `W A S D` to walk · arrow keys to walk/turn · `Shift` to run |
 | Phone | Drag to look · tap the floor to walk there |
 | Overview | Drag to rotate · scroll to zoom · click the floor to jump in · click a marker to go to it |
+| Meta Quest | Left stick: walk · right stick: snap turn · point at the floor + trigger: teleport · point at a marker + trigger: go to it |
 
 Walking close to a place opens its details automatically.
+
+## Using a Meta Quest
+
+WebXR only works over HTTPS, so the Quest has to open the HTTPS address of your PC on the same Wi-Fi:
+
+- Dev server: `npm run dev:quest`, then `https://<your-pc-ip>:5173`
+- Docker: `https://<your-pc-ip>:8443`
+
+The certificate is self-signed, so the Quest browser shows a warning the first time: choose **Advanced → Proceed**.
+If the Quest can't connect, allow the port in Windows Firewall. Then press **Enter VR**.
+
+To try VR on a PC without a headset, install Meta's **Immersive Web Emulator** browser extension.

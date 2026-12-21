@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { useProgress } from '@react-three/drei';
 import { useAppStore } from '../store';
 import { useTranslation } from '../i18n';
@@ -21,13 +22,26 @@ export function LoadingScreen() {
   );
 }
 
-// Controls help at the bottom of the screen
+// Controls help + temporary messages at the bottom of the screen
 export function BottomBar() {
   const { t } = useTranslation();
   const mode = useAppStore((s) => s.mode);
+  const toast = useAppStore((s) => s.toast);
+  const hideToast = useAppStore((s) => s.hideToast);
+
+  useEffect(() => {
+    if (!toast) return;
+    const timer = setTimeout(hideToast, 5000);
+    return () => clearTimeout(timer);
+  }, [toast, hideToast]);
 
   return (
     <div className="bottom">
+      {toast && (
+        <div className="toast" role="status" key={toast.id}>
+          {toast.message}
+        </div>
+      )}
       <div className="hint">{mode === 'walk' ? t('hintWalk') : t('hintOverview')}</div>
     </div>
   );

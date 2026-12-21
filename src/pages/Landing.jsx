@@ -52,6 +52,10 @@ export default function Landing() {
             <h3>{t('overview')}</h3>
             <p>{t('overviewText')}</p>
           </div>
+          <div className="card">
+            <h3>{t('vr')}</h3>
+            <p>{t('vrText')}</p>
+          </div>
         </div>
       </section>
 

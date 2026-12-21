@@ -75,4 +75,11 @@ export const useAppStore = create((set, get) => ({
 
   selectedPoiId: null,
   selectPoi: (id) => set({ selectedPoiId: id }),
+
+  // Short message shown at the bottom of the screen for a few seconds
+  toast: null,
+  showToast: (message) => {
+    set({ toast: { message, id: Date.now() } });
+  },
+  hideToast: () => set({ toast: null }),
 }));
