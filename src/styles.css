@@ -191,7 +191,8 @@ a.btn {
 /* ---------- White panels ---------- */
 .places,
 .details,
-.hint {
+.hint,
+.toast {
   background: var(--white);
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -341,6 +342,12 @@ a.btn {
   font-size: 0.85rem;
   color: var(--muted);
   text-align: center;
+}
+
+.toast {
+  padding: 8px 16px;
+  font-size: 0.9rem;
+  pointer-events: auto;
 }
 
 /* ---------- Forms (login, add / edit place) ---------- */
