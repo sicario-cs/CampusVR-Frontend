@@ -22,6 +22,13 @@ function save(key, value) {
 const savedUser = load('user');
 setAuthToken(savedUser?.token);
 
+const emptyPoi = () => ({
+  name: { en: '', ar: '' },
+  description: { en: '', ar: '' },
+  category: 'other',
+  position: null, // set by clicking on the floor
+});
+
 // Global app state shared by the HTML UI and the 3D scene.
 export const useAppStore = create((set, get) => ({
   // UI language: 'en' | 'ar'
@@ -44,14 +51,14 @@ export const useAppStore = create((set, get) => ({
   logout: () => {
     save('user', null);
     setAuthToken(null);
-    set({ user: null, pois: [], selectedPoiId: null });
+    set({ user: null, draft: null, pois: [], selectedPoiId: null });
   },
 
   // Current floor (see config.js). Switching floors starts a fresh visit.
   floor: FLOORS[0],
   setFloor: (floorId) => {
     const floor = FLOORS.find((f) => f.id === floorId);
-    if (floor) set({ floor, mode: 'walk', pois: [], selectedPoiId: null });
+    if (floor) set({ floor, mode: 'walk', pois: [], selectedPoiId: null, draft: null });
   },
 
   // Camera mode: 'walk' (first person) | 'overview' (orbit from above)
@@ -75,6 +82,17 @@ export const useAppStore = create((set, get) => ({
 
   selectedPoiId: null,
   selectPoi: (id) => set({ selectedPoiId: id }),
+
+  // Admin only: the POI being added or edited (shown in PoiForm). While it is open,
+  // clicking the floor sets its position instead of walking.
+  draft: null,
+  startAdding: () => set({ draft: emptyPoi(), selectedPoiId: null }),
+  updateDraft: (changes) => set((s) => ({ draft: { ...s.draft, ...changes } })),
+  setDraftPosition: (point) => {
+    const position = { x: +point.x.toFixed(2), y: get().floor.floorY, z: +point.z.toFixed(2) };
+    set((s) => ({ draft: { ...s.draft, position } }));
+  },
+  cancelDraft: () => set({ draft: null }),
 
   // Short message shown at the bottom of the screen for a few seconds
   toast: null,

@@ -406,6 +406,11 @@ a.btn {
   font-weight: 400;
 }
 
+.poi-form {
+  max-height: calc(100% - 140px);
+  overflow-y: auto;
+}
+
 /* ---------- Landing and login pages ---------- */
 .page {
   min-height: 100%;
@@ -554,6 +559,10 @@ a.btn {
     inset-inline: var(--gap);
     width: auto;
     z-index: 1;
+  }
+
+  .poi-form {
+    max-height: 60%;
   }
 
   .hint,

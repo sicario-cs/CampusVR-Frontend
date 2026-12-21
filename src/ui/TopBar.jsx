@@ -11,6 +11,8 @@ export default function TopBar() {
   const mode = useAppStore((s) => s.mode);
   const setMode = useAppStore((s) => s.setMode);
   const showToast = useAppStore((s) => s.showToast);
+  const isAdmin = useAppStore((s) => s.user?.role === 'admin');
+  const startAdding = useAppStore((s) => s.startAdding);
 
   const enterVR = async () => {
     const supported = await navigator.xr?.isSessionSupported('immersive-vr').catch(() => false);
@@ -43,6 +45,11 @@ export default function TopBar() {
       </div>
 
       <div className="actions">
+        {isAdmin && (
+          <button className="btn" onClick={startAdding}>
+            + {t('addPlace')}
+          </button>
+        )}
         <button className="btn btn-primary" onClick={enterVR}>
           {t('enterVR')}
         </button>

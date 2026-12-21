@@ -9,10 +9,12 @@ import { goToPoi, player } from './navigation';
 
 const COLOR = '#1D6FB8'; // PPU blue
 const SELECTED_COLOR = '#10375C'; // PPU navy
+const DRAFT_COLOR = '#C72127'; // PPU red: the place an admin is adding or editing
 
 export default function PoiMarkers() {
   const pois = useAppStore((s) => s.pois);
   const selectedPoiId = useAppStore((s) => s.selectedPoiId);
+  const draft = useAppStore((s) => s.draft);
   const nearbyRef = useRef(null);
 
   // Open the details of a POI automatically when the visitor walks close to it
@@ -42,7 +44,25 @@ export default function PoiMarkers() {
       {pois.map((poi) => (
         <PoiMarker key={poi._id} poi={poi} selected={poi._id === selectedPoiId} />
       ))}
+      {draft?.position && <DraftMarker position={draft.position} />}
     </>
+  );
+}
+
+function DraftMarker({ position }) {
+  return (
+    <group position={[position.x, position.y, position.z]}>
+      <mesh position-y={0.03} rotation-x={-Math.PI / 2}>
+        <ringGeometry args={[0.3, 0.42, 48]} />
+        <meshBasicMaterial color={DRAFT_COLOR} />
+      </mesh>
+      <Billboard position-y={2.1}>
+        <mesh>
+          <circleGeometry args={[0.13, 32]} />
+          <meshBasicMaterial color={DRAFT_COLOR} />
+        </mesh>
+      </Billboard>
+    </group>
   );
 }
 

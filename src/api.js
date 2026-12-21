@@ -25,3 +25,10 @@ export async function fetchPois(floorId) {
   const { data } = await api.get('/pois', { params: { floor: floorId } });
   return data;
 }
+
+// Creates a new POI (admin only)
+export async function savePoi({ floor, name, description, category, position }) {
+  const body = { floor, name, description, category, position };
+  const { data } = await api.post('/pois', body);
+  return data;
+}
