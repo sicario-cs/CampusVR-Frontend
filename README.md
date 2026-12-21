@@ -43,7 +43,7 @@ To add another floor:
    npx @gltf-transform/cli optimize input.glb public/models/<floor-id>.glb --compress false --simplify false --instance false --texture-compress webp --texture-size 2048
    ```
 2. Add it to `FLOORS` in [src/config.js](src/config.js) (`floorY` is the height of the floor inside the model, in meters).
-3. Add its places to the database (see `npm run seed` in the backend).
+3. Its places are then added from the website by an admin.
 
 ## Controls
 
@@ -67,3 +67,9 @@ The certificate is self-signed, so the Quest browser shows a warning the first t
 If the Quest can't connect, allow the port in Windows Firewall. Then press **Enter VR**.
 
 To try VR on a PC without a headset, install Meta's **Immersive Web Emulator** browser extension.
+
+## Managing places (admins)
+
+1. Log in with an admin account (see the backend README). You land in the 3D tour with an extra **+ Add place** button.
+2. **+ Add place** opens a form. Click the floor where the place is (the **Overview** mode is easiest); a red marker
+   shows the spot, and clicking again moves it. Fill in the name in English and Arabic, then **Save**.

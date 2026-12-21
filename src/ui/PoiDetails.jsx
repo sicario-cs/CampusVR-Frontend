@@ -8,8 +8,9 @@ export default function PoiDetails() {
   const poi = useAppStore((s) => s.pois.find((p) => p._id === s.selectedPoiId));
   const selectPoi = useAppStore((s) => s.selectPoi);
   const setMode = useAppStore((s) => s.setMode);
+  const editing = useAppStore((s) => s.draft != null);
 
-  if (!poi) return null;
+  if (!poi || editing) return null;
 
   const description = loc(poi.description);
 

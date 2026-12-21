@@ -4,6 +4,7 @@ import Experience from '../three/Experience';
 import TopBar from '../ui/TopBar';
 import PlacesPanel from '../ui/PlacesPanel';
 import PoiDetails from '../ui/PoiDetails';
+import PoiForm from '../ui/PoiForm';
 import { BottomBar, LoadingScreen } from '../ui/Overlays';
 
 // The 3D tour: the scene plus the HTML panels on top of it
@@ -21,6 +22,7 @@ export default function Explorer() {
       <TopBar />
       <PlacesPanel />
       <PoiDetails />
+      <PoiForm />
       <BottomBar />
       <LoadingScreen />
     </div>

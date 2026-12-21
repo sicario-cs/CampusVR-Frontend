@@ -26,6 +26,7 @@ export function LoadingScreen() {
 export function BottomBar() {
   const { t } = useTranslation();
   const mode = useAppStore((s) => s.mode);
+  const editing = useAppStore((s) => s.draft != null);
   const toast = useAppStore((s) => s.toast);
   const hideToast = useAppStore((s) => s.hideToast);
 
@@ -42,7 +43,7 @@ export function BottomBar() {
           {toast.message}
         </div>
       )}
-      <div className="hint">{mode === 'walk' ? t('hintWalk') : t('hintOverview')}</div>
+      <div className="hint">{editing ? t('hintPlace') : mode === 'walk' ? t('hintWalk') : t('hintOverview')}</div>
     </div>
   );
 }
