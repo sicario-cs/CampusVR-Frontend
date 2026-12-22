@@ -1,6 +1,6 @@
 import { useAppStore } from './store';
 
-const translations = {
+export const translations = {
   en: {
     appTitle: 'Campus Explorer',
     university: 'Palestine Polytechnic University',
