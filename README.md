@@ -31,6 +31,9 @@ npm test
 
 Unit tests (Vitest) for the view modes, the app state and the translations, in `test/`.
 
+GitHub Actions runs the tests and the build on every pull request and on every merge to `main`
+(`.github/workflows/ci.yml`).
+
 ## Docker
 
 The `Dockerfile` builds the site and serves it with nginx on port 80, and on port 443 with a self-signed certificate
