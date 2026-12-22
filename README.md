@@ -29,6 +29,14 @@ The `Dockerfile` builds the site and serves it with nginx on port 80, and on por
 (the Meta Quest needs HTTPS for VR). nginx forwards `/api` to the `backend` container. To run the whole site, use
 `docker-compose.yml` from the backend repo.
 
+## Design patterns
+
+| Pattern | Where | Why |
+| --- | --- | --- |
+| Strategy | `src/three/modes/` | Walk and Overview have the same shape, so the scene uses the current one without `if`s for each mode |
+| Observer | `src/store.js` (zustand) | Components subscribe to the state they need and update when it changes |
+| Facade | `src/api.js` | The rest of the app calls simple functions and never deals with HTTP |
+
 ## Floors
 
 | Floor id | Building | Model |
