@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { useProgress } from '@react-three/drei';
 import { useAppStore } from '../store';
 import { useTranslation } from '../i18n';
+import { MODES } from '../three/modes';
 
 // Full screen loader while the 3D model downloads
 export function LoadingScreen() {
@@ -25,7 +26,7 @@ export function LoadingScreen() {
 // Controls help + temporary messages at the bottom of the screen
 export function BottomBar() {
   const { t } = useTranslation();
-  const mode = useAppStore((s) => s.mode);
+  const mode = MODES[useAppStore((s) => s.mode)];
   const editing = useAppStore((s) => s.draft != null);
   const toast = useAppStore((s) => s.toast);
   const hideToast = useAppStore((s) => s.hideToast);
@@ -43,7 +44,7 @@ export function BottomBar() {
           {toast.message}
         </div>
       )}
-      <div className="hint">{editing ? t('hintPlace') : mode === 'walk' ? t('hintWalk') : t('hintOverview')}</div>
+      <div className="hint">{t(editing ? 'hintPlace' : mode.hint)}</div>
     </div>
   );
 }

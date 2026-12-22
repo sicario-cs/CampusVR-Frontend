@@ -6,8 +6,7 @@ import { resetPlayer } from './navigation';
 import { xrStore } from './xrStore';
 import FloorModel from './FloorModel';
 import PoiMarkers from './PoiMarkers';
-import WalkControls from './WalkControls';
-import OverviewControls from './OverviewControls';
+import { MODES } from './modes';
 import VRPlayer from './VRPlayer';
 
 // The whole 3D scene
@@ -38,16 +37,15 @@ export default function Experience() {
   );
 }
 
-// Picks the right controls for the current mode
+// The controls of the current mode
 function Controls() {
   const inVR = useXR((s) => s.session != null);
-  const mode = useAppStore((s) => s.mode);
+  const { Controls: ModeControls } = MODES[useAppStore((s) => s.mode)];
 
   return (
     <>
       <VRPlayer />
-      {!inVR && mode === 'walk' && <WalkControls />}
-      {!inVR && mode === 'overview' && <OverviewControls />}
+      {!inVR && <ModeControls />}
     </>
   );
 }

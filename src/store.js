@@ -61,7 +61,7 @@ export const useAppStore = create((set, get) => ({
     if (floor) set({ floor, mode: 'walk', pois: [], selectedPoiId: null, draft: null });
   },
 
-  // Camera mode: 'walk' (first person) | 'overview' (orbit from above)
+  // View mode: 'walk' | 'overview' (see three/modes)
   mode: 'walk',
   setMode: (mode) => set({ mode }),
 
