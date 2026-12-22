@@ -1,6 +1,7 @@
 import { useAppStore } from '../store';
 import { useTranslation } from '../i18n';
 import { FLOORS } from '../config';
+import { MODES } from '../three/modes';
 import { xrStore } from '../three/xrStore';
 import { AccountButtons, Brand, LanguageButton } from './PageHeader';
 
@@ -36,12 +37,11 @@ export default function TopBar() {
       </select>
 
       <div className="segmented" role="group">
-        <button className={mode === 'walk' ? 'active' : ''} onClick={() => setMode('walk')}>
-          {t('walk')}
-        </button>
-        <button className={mode === 'overview' ? 'active' : ''} onClick={() => setMode('overview')}>
-          {t('overview')}
-        </button>
+        {Object.values(MODES).map(({ id }) => (
+          <button key={id} className={mode === id ? 'active' : ''} onClick={() => setMode(id)}>
+            {t(id)}
+          </button>
+        ))}
       </div>
 
       <div className="actions">
