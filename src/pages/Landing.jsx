@@ -1,4 +1,4 @@
-import { useNavigate } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import { useAppStore } from '../store';
 import { useTranslation } from '../i18n';
 import { FLOORS } from '../config';
@@ -6,6 +6,7 @@ import PageHeader from '../ui/PageHeader';
 
 export default function Landing() {
   const { t, loc } = useTranslation();
+  const user = useAppStore((s) => s.user);
   const floor = useAppStore((s) => s.floor);
   const setFloor = useAppStore((s) => s.setFloor);
   const navigate = useNavigate();
@@ -22,9 +23,16 @@ export default function Landing() {
       <section className="hero">
         <h1>{t('heroTitle')}</h1>
         <p>{t('heroText')}</p>
-        <button className="btn btn-primary btn-large" onClick={() => explore(floor.id)}>
-          {t('startTour')}
-        </button>
+        <div className="hero-actions">
+          <button className="btn btn-primary btn-large" onClick={() => explore(floor.id)}>
+            {user ? t('startTour') : t('continueAsGuest')}
+          </button>
+          {!user && (
+            <Link to="/login" className="btn btn-large">
+              {t('logIn')}
+            </Link>
+          )}
+        </div>
       </section>
 
       <section className="section">

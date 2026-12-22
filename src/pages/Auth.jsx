@@ -73,6 +73,9 @@ export default function Auth({ mode }) {
             {isRegister ? t('haveAccount') : t('noAccount')}{' '}
             <Link to={isRegister ? '/login' : '/register'}>{isRegister ? t('logIn') : t('signUp')}</Link>
           </p>
+          <Link to="/explore" className="btn">
+            {t('continueAsGuest')}
+          </Link>
         </form>
       </main>
     </div>
