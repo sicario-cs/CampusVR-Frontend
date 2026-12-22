@@ -23,7 +23,6 @@ export function LanguageButton() {
 }
 
 // "Log in / Sign up" for guests, or the user's name and "Log out"
-// (logging out inside the tour lands on the login page, because the tour needs a login)
 export function AccountButtons() {
   const { t } = useTranslation();
   const user = useAppStore((s) => s.user);

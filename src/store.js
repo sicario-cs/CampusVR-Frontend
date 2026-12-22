@@ -38,7 +38,7 @@ export const useAppStore = create((set, get) => ({
     set({ lang });
   },
 
-  // Logged-in user: { name, email, role: 'user' | 'admin', token } or null (the tour needs a login)
+  // Logged-in user: { name, email, role: 'user' | 'admin', token } or null (a guest)
   user: savedUser,
   login: async (email, password) => get().startSession(await loginUser(email, password)),
   register: async (name, email, password) => get().startSession(await registerUser(name, email, password)),
@@ -51,7 +51,7 @@ export const useAppStore = create((set, get) => ({
   logout: () => {
     save('user', null);
     setAuthToken(null);
-    set({ user: null, draft: null, pois: [], selectedPoiId: null });
+    set({ user: null, draft: null });
   },
 
   // Current floor (see config.js). Switching floors starts a fresh visit.
@@ -74,7 +74,6 @@ export const useAppStore = create((set, get) => ({
       const pois = await fetchPois(floorId);
       if (get().floor.id === floorId) set({ pois, poisStatus: 'ready' }); // ignore late answers for another floor
     } catch (err) {
-      if (err.response?.status === 401) return get().logout(); // login expired: back to the login page
       console.error(err);
       if (get().floor.id === floorId) set({ poisStatus: 'error' });
     }
