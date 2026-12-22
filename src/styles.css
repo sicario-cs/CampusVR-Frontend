@@ -51,6 +51,7 @@ a {
 }
 
 .btn {
+  text-align: center;
   border: 1px solid var(--border);
   background: var(--white);
   color: var(--navy);
@@ -441,6 +442,13 @@ a.btn {
   max-width: 560px;
   color: rgba(255, 255, 255, 0.8);
   line-height: 1.8;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
 }
 
 .section {
