@@ -23,6 +23,14 @@ npm install
 npm run dev     # http://localhost:5173, forwards /api to http://localhost:4000
 ```
 
+## Tests
+
+```bash
+npm test
+```
+
+Unit tests (Vitest) for the view modes, the app state and the translations, in `test/`.
+
 ## Docker
 
 The `Dockerfile` builds the site and serves it with nginx on port 80, and on port 443 with a self-signed certificate
