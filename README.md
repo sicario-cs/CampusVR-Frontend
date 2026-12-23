@@ -50,7 +50,7 @@ The `Dockerfile` builds the site and serves it with nginx on port 80, and on por
 
 ## Hosting
 
-The site runs on Vercel, which builds and publishes every merge to `main`. `vercel.json` forwards `/api` to the backend
+The site runs on Vercel at https://campusvr.vercel.app, which builds and publishes every merge to `main`. `vercel.json` forwards `/api` to the backend
 on Render and sends every other path to the React app.
 
 ## Floors
