@@ -20,3 +20,7 @@ COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/dist /usr/share/nginx/html
 
 EXPOSE 80 443
+
+# Docker marks the container "healthy" once nginx answers
+HEALTHCHECK --interval=30s --timeout=5s --start-period=5s --start-interval=1s \
+  CMD wget -qO /dev/null http://127.0.0.1/ || exit 1
