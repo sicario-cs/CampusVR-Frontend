@@ -48,6 +48,11 @@ The `Dockerfile` builds the site and serves it with nginx on port 80, and on por
 | Observer | `src/store.js` (zustand) | Components subscribe to the state they need and update when it changes |
 | Facade | `src/api.js` | The rest of the app calls simple functions and never deals with HTTP |
 
+## Hosting
+
+The site runs on Vercel, which builds and publishes every merge to `main`. `vercel.json` forwards `/api` to the backend
+on Render and sends every other path to the React app.
+
 ## Floors
 
 | Floor id | Building | Model |
