@@ -4,6 +4,8 @@ The website of **PPU Campus Explorer**: walk through 3D scans of Palestine Polyt
 phone, or in VR with a Meta Quest headset. Anyone can explore as a guest or with an account, and admins can add, edit
 and delete places directly in the 3D view.
 
+**Live site:** https://campusvr.vercel.app
+
 The API is in [CampusVR-Backend](https://github.com/sicario-cs/CampusVR-Backend).
 
 ## Stack
@@ -31,9 +33,6 @@ npm test
 
 Unit tests (Vitest) for the view modes, the app state and the translations, in `test/`.
 
-GitHub Actions runs the tests and the build on every pull request and on every merge to `main`
-(`.github/workflows/ci.yml`).
-
 ## Docker
 
 The `Dockerfile` builds the site and serves it with nginx on port 80, and on port 443 with a self-signed certificate
@@ -48,10 +47,19 @@ The `Dockerfile` builds the site and serves it with nginx on port 80, and on por
 | Observer | `src/store.js` (zustand) | Components subscribe to the state they need and update when it changes |
 | Facade | `src/api.js` | The rest of the app calls simple functions and never deals with HTTP |
 
+## CI/CD
+
+GitHub Actions (`.github/workflows/ci.yml`) and the hosting do everything by themselves:
+
+| When | What happens |
+| --- | --- |
+| A pull request is opened or updated | GitHub Actions runs the tests and the build |
+| A pull request is merged to `main` | 1. GitHub Actions runs the tests and the build again<br>2. It publishes the Docker image `ghcr.io/sicario-cs/campusvr-frontend`<br>3. Vercel builds and publishes the site |
+
 ## Hosting
 
-The site runs on Vercel at https://campusvr.vercel.app, which builds and publishes every merge to `main`. `vercel.json` forwards `/api` to the backend
-on Render and sends every other path to the React app.
+The site runs on Vercel at https://campusvr.vercel.app. `vercel.json` forwards `/api` to the backend on Render and
+sends every other path to the React app.
 
 ## Floors
 
