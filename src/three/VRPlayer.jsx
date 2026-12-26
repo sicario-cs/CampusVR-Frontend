@@ -66,7 +66,10 @@ export default function VRPlayer() {
     const y = stick?.yAxis ?? 0;
     if (Math.hypot(x, y) > DEAD_ZONE) {
       euler.setFromQuaternion(state.gl.xr.getCamera().getWorldQuaternion(headRotation));
-      move.set(x, 0, y).applyAxisAngle(UP, euler.y).multiplyScalar(WALK_SPEED * delta);
+      move
+        .set(x, 0, y)
+        .applyAxisAngle(UP, euler.y)
+        .multiplyScalar(WALK_SPEED * delta);
       const distance = move.length();
       waist.set(head.x, player.position.y + 1, head.z);
       const free = distanceToSurface(waist, move.clone().normalize(), distance + 0.3) === Infinity;

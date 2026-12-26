@@ -28,7 +28,12 @@ export default function TopBar() {
     <header className="topbar">
       <Brand />
 
-      <select className="floor-select" aria-label={t('floor')} value={floor.id} onChange={(e) => setFloor(e.target.value)}>
+      <select
+        className="floor-select"
+        aria-label={t('floor')}
+        value={floor.id}
+        onChange={(e) => setFloor(e.target.value)}
+      >
         {FLOORS.map((f) => (
           <option key={f.id} value={f.id}>
             {loc(f.name)}

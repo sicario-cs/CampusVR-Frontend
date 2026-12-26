@@ -45,12 +45,25 @@ export default function Auth({ mode }) {
           {isRegister && (
             <label>
               {t('name')}
-              <input required maxLength={60} autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} />
+              <input
+                required
+                maxLength={60}
+                autoComplete="name"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+              />
             </label>
           )}
           <label>
             {t('email')}
-            <input type="email" dir="ltr" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
+            <input
+              type="email"
+              dir="ltr"
+              required
+              autoComplete="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+            />
           </label>
           <label>
             {t('password')}
