@@ -33,6 +33,15 @@ npm test
 
 Unit tests (Vitest) for the view modes, the app state and the translations, in `test/`.
 
+## Code style
+
+```bash
+npm run lint     # ESLint finds mistakes
+npm run format   # Prettier formats the code
+```
+
+GitHub Actions checks both on every pull request.
+
 ## Docker
 
 The `Dockerfile` builds the site and serves it with nginx on port 80, and on port 443 with a self-signed certificate
@@ -53,8 +62,8 @@ GitHub Actions (`.github/workflows/ci.yml`) and the hosting do everything by the
 
 | When | What happens |
 | --- | --- |
-| A pull request is opened or updated | GitHub Actions runs the tests and the build |
-| A pull request is merged to `main` | 1. GitHub Actions runs the tests and the build again<br>2. It publishes the Docker image `ghcr.io/sicario-cs/campusvr-frontend`<br>3. Vercel builds and publishes the site |
+| A pull request is opened or updated | GitHub Actions checks the code style, then runs the tests and the build |
+| A pull request is merged to `main` | 1. GitHub Actions runs the same checks again<br>2. It publishes the Docker image `ghcr.io/sicario-cs/campusvr-frontend`<br>3. Vercel builds and publishes the site |
 
 ## Hosting
 
